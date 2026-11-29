@@ -1,0 +1,9 @@
+# Only the page itself may be added. Research files, pictures and keys are always blocked.
+*
+!.gitignore
+!.nojekyll
+!README.md
+!icon.svg
+!index.html
+!page.js
+!style.css

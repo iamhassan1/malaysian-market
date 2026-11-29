@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Malaysian Market</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div>
+  <span class="logo">My 3D Print Shop</span>
+  <span class="soft small">Your file stays in this browser</span>
+</div></header>
+
+<main id="page">
+  <div class="hero">
+    <div>
+      <h1>Malaysian Market</h1>
+      <p id="intro">Product ideas you could 3D print after each order. Import your research file to see them.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="go" id="import-button">Import research</button>
+      <button type="button" id="remove-data" hidden>Remove from this browser</button>
+      <input type="file" id="import-file" accept=".json,application/json" aria-label="Research file" hidden>
+    </div>
+  </div>
+
+  <div class="message" id="message" role="status" hidden></div>
+
+  <div class="empty" id="start">
+    <h2>Import your research file</h2>
+    <p class="soft">In the app on your PC, click <b>Export</b>. Then choose that file here, or drag it onto this page.</p>
+    <p class="soft small">Your file isn't uploaded. Its products and pictures are saved only in this browser.</p>
+  </div>
+
+  <div id="tools" hidden>
+    <div class="filters">
+      <input type="search" id="search" placeholder="Search, for example wedding, kucing or sign" aria-label="Search products">
+      <select id="sort" aria-label="Sort products">
+        <option value="best">Best first</option>
+        <option value="sold">Most sold</option>
+        <option value="profit">Highest profit</option>
+        <option value="low">Lowest price</option>
+      </select>
+    </div>
+    <div class="chips" id="labels" role="group" aria-label="Show by rating"></div>
+    <div class="chips" id="categories" role="group" aria-label="Show by product type"></div>
+    <div class="count-line">
+      <span><b id="shown"></b>. Profit is an estimate.</span>
+      <label class="tick small" id="loss-row"><input type="checkbox" id="losses"> <span id="loss-text"></span></label>
+      <button type="button" class="link" id="select-all">Select all of these</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="none" hidden><h2>No matches</h2><p class="soft">Try another word or choose All.</p></div>
+  <p class="more-row"><button type="button" id="more" hidden>Show more</button></p>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <b id="chosen-count" role="status"></b>
+  <button type="button" class="link" id="clear">Clear</button>
+  <button type="button" id="download-list">Download list</button>
+  <button type="button" class="go" id="download-app">Send to my PC app</button>
+</div>
+
+<dialog id="detail" aria-label="Product details"><div class="dialog-body" id="detail-body"></div></dialog>
+<noscript>Please turn on JavaScript to use this page.</noscript>
+<script src="page.js" defer></script>
+</body>
+</html>
