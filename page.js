@@ -13,7 +13,7 @@
     top: ["Top pick", "Sales are shown, and it passes the profit target", "top-pick"],
     profit: ["Good profit", "It passes the profit target, but has little or no sales proof", "profit"],
     popular: ["Popular", "50+ sold or recent sales shown, but below the profit target", "popular"],
-    test: ["Idea to test", "Little sales proof, and below the profit target or no price", ""],
+    test: ["Idea to test", "Little sales proof, and below the profit target or no fair price", ""],
   };
 
   let cards = [];
@@ -150,7 +150,7 @@
     const skipped = result.skipped ? ` ${result.skipped} didn't pass the checks.` : "";
     try {
       await stored("readwrite", (files) => files.put(content, "research"));
-      say(`Imported ${cards.length} products.${skipped} They're saved in this browser.`);
+      say(`Imported ${cards.length} product${cards.length === 1 ? "" : "s"}.${skipped} Saved in this browser.`);
     } catch {
       say(`Imported ${cards.length} products.${skipped} This browser couldn't save them, so you'll need to import the file again next time.`);
     }
